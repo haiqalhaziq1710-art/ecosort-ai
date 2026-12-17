@@ -83,7 +83,21 @@
 
   <script>
     // STEP 2 LINK: Paste your Teachable Machine shareable URL below (keep the trailing slash /)
-    const MODEL_URL = "<div>Teachable Machine Image Model</div>
+    const MODEL_URL = "PASTE_YOUR_LINK_HERE";
+
+    const ITEM_RULES = {
+      "Plastic Bottle": { A: true,  B: true,  C: true,  rm: 0.015, region: "A ∩ B ∩ C",       tip: "Rinse and crush, then place in the Orange/Plastic recycling bin." },
+      "Aluminum Can":   { A: true,  B: true,  C: true,  rm: 0.053, region: "A ∩ B ∩ C",       tip: "Rinse and flatten; high cash buy-back value at recycling centers." },
+      "Paper":          { A: true,  B: false, C: true,  rm: 0.025, region: "(A ∩ C) ∩ B'",    tip: "Keep dry and flat; place in the Blue/Paper recycling bin." },
+      "Glass Bottle":   { A: true,  B: true,  C: false, rm: 0.000, region: "(A ∩ B) ∩ C'",    tip: "Rinse thoroughly and place in the Brown/Glass bin." },
+      "Food Box":       { A: false, B: false, C: false, rm: 0.000, region: "(A ∪ B ∪ C)'",    tip: "Greasy/contaminated—cannot be recycled. Dispose in general waste." }
+    };
+
+    let model, webcam, currentLabel = null;
+    let loggedItems = [];
+
+    async function init() {
+      if (MODEL_URL === "<div>Teachable Machine Image Model</div>
 <button type="button" onclick="init()">Start</button>
 <div id="webcam-container"></div>
 <div id="label-container"></div>
@@ -142,21 +156,7 @@
         }
     }
 </script>
-";
-
-    const ITEM_RULES = {
-      "Plastic Bottle": { A: true,  B: true,  C: true,  rm: 0.015, region: "A ∩ B ∩ C",       tip: "Rinse and crush, then place in the Orange/Plastic recycling bin." },
-      "Aluminum Can":   { A: true,  B: true,  C: true,  rm: 0.053, region: "A ∩ B ∩ C",       tip: "Rinse and flatten; high cash buy-back value at recycling centers." },
-      "Paper":          { A: true,  B: false, C: true,  rm: 0.025, region: "(A ∩ C) ∩ B'",    tip: "Keep dry and flat; place in the Blue/Paper recycling bin." },
-      "Glass Bottle":   { A: true,  B: true,  C: false, rm: 0.000, region: "(A ∩ B) ∩ C'",    tip: "Rinse thoroughly and place in the Brown/Glass bin." },
-      "Food Box":       { A: false, B: false, C: false, rm: 0.000, region: "(A ∪ B ∪ C)'",    tip: "Greasy/contaminated—cannot be recycled. Dispose in general waste." }
-    };
-
-    let model, webcam, currentLabel = null;
-    let loggedItems = [];
-
-    async function init() {
-      if (MODEL_URL === "PASTE_YOUR_LINK_HERE") {
+") {
         alert("Please paste your Teachable Machine URL into MODEL_URL first!");
         return;
       }
